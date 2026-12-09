@@ -1,4 +1,4 @@
-"""Fetch the archived NASA PCoE C-MAPSS FD001 files; never generate substitutes."""
+"""Fetch the archived NASA PCoE C-MAPSS FD001 and FD003 files; never generate substitutes."""
 import argparse
 import hashlib
 import io
@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 URL = "https://zenodo.org/records/15346912/files/CMAPSSData.zip?download=1"
 MD5 = "79a22f36e80606c69d0e9e4da5bb2b7a"
-NAMES = ("train_FD001.txt", "test_FD001.txt", "RUL_FD001.txt")
+NAMES = tuple(f"{part}_{subset}.txt" for subset in ("FD001", "FD003") for part in ("train", "test", "RUL"))
 
 
 def acquire(destination):
