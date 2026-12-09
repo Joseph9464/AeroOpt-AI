@@ -1,0 +1,45 @@
+name: RUL scientific evaluation
+on:
+  push:
+    branches: [portfolio-ai-2027]
+    paths:
+      - 'src/models/rul_benchmark.py'
+      - 'src/data/**'
+      - 'src/evaluation/**'
+      - 'scripts/fetch_fd001.py'
+      - 'tests/test_rul_benchmark.py'
+      - '.github/workflows/rul-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install benchmark dependencies
+        run: python -m pip install numpy==2.2.6 pandas==2.2.3 scikit-learn==1.6.1 scipy==1.15.3 pytest==8.3.5
+      - name: Test causal features and calibration
+        run: python -m pytest -q tests/test_rul_benchmark.py
+      - name: Download and verify official dataset archive
+        run: python scripts/fetch_fd001.py --destination data/nasa_fd001
+      - name: Evaluate on official FD001 holdout
+        run: |
+          python -m src.models.rul_benchmark --raw data/nasa_fd001 --output artifacts/fd001 --source-label nasa-fd001
+          cp data/nasa_fd001/provenance.json artifacts/fd001/
+          python -m pip freeze > artifacts/fd001/environment.txt
+      - name: Upload reproducible results
+        uses: actions/upload-artifact@v4
+        with:
+          name: fd001-evaluation
+          path: artifacts/fd001/
+          if-no-files-found: error
+          retention-days: 30
