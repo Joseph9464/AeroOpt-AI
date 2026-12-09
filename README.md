@@ -20,7 +20,7 @@ AeroOpt-AI introduces a decision-support pipeline that integrates:
 The project follows a modular, scalable architecture separating data engineering, ML modeling, optimization, simulation, backend APIs, and frontend dashboards.
 
 ## Dataset
-Uses the NASA C-MAPSS dataset for turbofan engine degradation simulation.
+The pipeline accepts NASA C-MAPSS turbofan engine degradation data. The legacy quickstart uses a small synthetic dataset (`--dummy`) for smoke testing only; it is not evidence of performance on NASA C-MAPSS.
 
 ## Machine Learning
 Predicts the Remaining Useful Life (RUL) of aircraft components using baseline models and advanced regressors (e.g., XGBoost, LSTM).
@@ -38,14 +38,11 @@ Extends the deterministic model to handle uncertainty in RUL predictions, provid
 A discrete-event simulation environment to compare different maintenance policies (e.g., periodic vs. ML-based vs. robust optimization) across a virtual fleet.
 
 ## Results
-The benchmark results (`docs/benchmark_results.md`) show that:
-1. **Periodic Maintenance** incurs massive costs due to unnecessary replacements and unexpected failures.
-2. **ML Deterministic** eliminates most failures but is sensitive to prediction overestimation.
-3. **ML Robust** perfectly eliminates failures by scheduling cautiously based on uncertainty bounds, achieving the best risk-adjusted cost.
+The legacy [benchmark](docs/benchmark_results.md) is a synthetic illustration, not a held-out evaluation of learned RUL models. Both the deterministic and lower-bound threshold policies report zero failures in the two published scenarios; the deterministic policy has lower cost and higher availability in both. The simulator samples mock predictions around the hidden true RUL, so these results do not establish real-world predictive performance, robust feasibility, or superiority of either policy.
 
 ## Installation
 ```bash
-git clone <repository>
+git clone https://github.com/Joseph9464/AeroOpt-AI.git
 cd aeroopt-ai
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -86,10 +83,10 @@ python scripts/run_benchmark.py
 ```
 
 ## Limitations
-(To be defined)
+The legacy simulator uses oracle-based noisy predictions and threshold policies rather than trained-model outputs and a fleet-wide MILP. It has no paired multi-seed uncertainty analysis. The initial benchmark does not establish operational safety. This repository is a research prototype, not a certified aviation maintenance system.
 
 ## Future Work
-(To be defined)
+Evaluate learned models on official C-MAPSS data with engine-disjoint development splits; calibrate predictive intervals on independent engines; connect predictions to capacity-constrained scheduling; evaluate paired policies under common simulated trajectories and report uncertainty. See [evaluation protocol](docs/evaluation_protocol.md).
 
 ## References
 - NASA C-MAPSS Dataset
@@ -97,4 +94,4 @@ python scripts/run_benchmark.py
 - Robust Optimization applied to Maintenance Scheduling
 
 ## Author
-(Your Name/Portfolio)
+Obafèmi Joseph ALLAGBE
