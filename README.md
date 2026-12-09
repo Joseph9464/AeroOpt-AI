@@ -2,6 +2,18 @@
 
 **Data-Driven Robust Optimization for Predictive Aircraft Maintenance**
 
+## Live demonstration
+
+[Launch AeroOpt-AI on Streamlit](https://joseph-aeroopt-ai.streamlit.app/). This CPU-only research demonstration displays measured predictive results, a capacity-constrained interactive maintenance planner with illustrative inputs, and paired simulated fleet results. It does not connect to operational aircraft or provide certified maintenance advice.
+
+### Verified v2 evaluation
+
+[GitHub Actions run 48329832836](https://github.com/Joseph9464/AeroOpt-AI/actions/runs/48329832836) completed successfully, including eight targeted automated tests and dashboard smoke tests. Random Forest was selected by grouped FD001 validation (MAE 25.94 cycles). On the independent FD003 transfer set (100 engines), MAE was 29.25 cycles, RMSE 36.67 cycles and empirical interval coverage 90%, with mean width 106.01 cycles and 10% lower-bound violations. The FD001 v2 holdout is exploratory.
+
+In the 30 paired fleet simulations (five seeds, two workshop capacities, three policies; eight assets, 180 days), the conservative MILP had a mean hypothetical cost of 16,600 versus 31,500 for periodic maintenance and 82,500 for point-forecast MILP. This is a descriptive 47.3% cost reduction versus the periodic baseline in these scenarios. Both the periodic and conservative policies had zero observed failures; the point policy averaged 1.4. Conservative availability averaged 98.64%, compared with 97.38% for periodic maintenance and 98.76% for the point policy. Costs and capacity are hypothetical, the underlying degradation trajectories are simulated, and five paired seeds are insufficient to establish general performance or safety.
+
+[Predictive metrics](demo/v2_metrics.json) · [Simulation metrics](demo/simulation_summary.json) · [Initial benchmark](docs/fd001_initial_results.md).
+
 ## Industrial intelligence v2 (development branch)
 
 The revised research pipeline separates model fitting from engine-grouped validation and conformal calibration. It compares a constant model, age-only ridge, sensor ridge, random forest, XGBoost and a causal 20-cycle LSTM. A three-fold development-only rule selects the model; the official FD001 holdout is exploratory because initial outcomes are known. FD003 is an independent zero-shot transfer test with a changed fault mode. Its complete training trajectories are used only for fleet replay, never to train, tune or calibrate the predictor.
@@ -25,7 +37,7 @@ streamlit run streamlit_demo/app.py
 
 [Verified initial FD001 results](docs/fd001_initial_results.md) · [Evaluation protocol](docs/evaluation_protocol.md) · [CI workflow](.github/workflows/industrial-evaluation.yml).
 
-The v2 workflow exports measured predictive metrics, per-engine predictions, replay forecasts, per-seed policy metrics, traces, paired cost comparisons and environment/provenance information. The lightweight dashboard can display the verified initial results even without v2 artifacts. It contains an illustrative interactive MILP planner and never fabricates absent experimental results. Its public deployment and revised results must be verified before claiming availability.
+The v2 workflow exports measured predictive metrics, per-engine predictions, replay forecasts, per-seed policy metrics, traces, paired cost comparisons and environment/provenance information. The lightweight dashboard can display the verified initial results even without v2 artifacts. It contains an illustrative interactive MILP planner and never fabricates absent experimental results. The deployment has been reported working by the project owner. The v2 result files are copied from the verified CI logs; the updated hosted dashboard should be checked after synchronization.
 
 ## Problem
 Airline operators face a critical challenge in balancing aircraft availability, maintenance costs, and safety. Unexpected failures lead to severe operational disruptions (AOG - Aircraft on Ground), while overly conservative maintenance schedules waste remaining useful life (RUL) of components.
