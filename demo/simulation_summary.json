@@ -1,0 +1,119 @@
+{
+  "summary": [
+    {
+      "shop": 1,
+      "policy": "conservative_milp",
+      "cost_mean": 16600,
+      "cost_std": 3228.776858192588,
+      "failures_mean": 0,
+      "failures_std": 0,
+      "availability_mean": 0.9863888888888889,
+      "availability_std": 0.002716334335501125,
+      "unused_cycles_mean": 336.4,
+      "unused_cycles_std": 132.80737931304873,
+      "solver_fallbacks_mean": 0,
+      "solver_fallbacks_std": 0
+    },
+    {
+      "shop": 1,
+      "policy": "periodic",
+      "cost_mean": 31500,
+      "cost_std": 2236.06797749979,
+      "failures_mean": 0,
+      "failures_std": 0,
+      "availability_mean": 0.9737500000000001,
+      "availability_std": 0.001863389981249833,
+      "unused_cycles_mean": 1625,
+      "unused_cycles_std": 394.7283876287592,
+      "solver_fallbacks_mean": 0,
+      "solver_fallbacks_std": 0
+    },
+    {
+      "shop": 1,
+      "policy": "point_milp",
+      "cost_mean": 82500,
+      "cost_std": 60337.59193073585,
+      "failures_mean": 1.4,
+      "failures_std": 1.1401754250991378,
+      "availability_mean": 0.987638888888889,
+      "availability_std": 0.004694567716987687,
+      "unused_cycles_mean": 13.6,
+      "unused_cycles_std": 3.286335345030997,
+      "solver_fallbacks_mean": 0,
+      "solver_fallbacks_std": 0
+    },
+    {
+      "shop": 2,
+      "policy": "conservative_milp",
+      "cost_mean": 16600,
+      "cost_std": 3228.776858192588,
+      "failures_mean": 0,
+      "failures_std": 0,
+      "availability_mean": 0.9863888888888889,
+      "availability_std": 0.002716334335501125,
+      "unused_cycles_mean": 337.2,
+      "unused_cycles_std": 130.60704422044014,
+      "solver_fallbacks_mean": 0,
+      "solver_fallbacks_std": 0
+    },
+    {
+      "shop": 2,
+      "policy": "periodic",
+      "cost_mean": 31500,
+      "cost_std": 2236.06797749979,
+      "failures_mean": 0,
+      "failures_std": 0,
+      "availability_mean": 0.9737500000000001,
+      "availability_std": 0.001863389981249833,
+      "unused_cycles_mean": 1626.6,
+      "unused_cycles_std": 396.09569550804264,
+      "solver_fallbacks_mean": 0,
+      "solver_fallbacks_std": 0
+    },
+    {
+      "shop": 2,
+      "policy": "point_milp",
+      "cost_mean": 82500,
+      "cost_std": 48250.647664046955,
+      "failures_mean": 1.4,
+      "failures_std": 0.8944271909999159,
+      "availability_mean": 0.987638888888889,
+      "availability_std": 0.004430316085482428,
+      "unused_cycles_mean": 12.4,
+      "unused_cycles_std": 3.507135583350036,
+      "solver_fallbacks_mean": 0,
+      "solver_fallbacks_std": 0
+    }
+  ],
+  "paired": [
+    {
+      "shop": 1,
+      "policy": "point_milp",
+      "mean_cost_delta": 51000,
+      "bootstrap_95_low": 8500,
+      "bootstrap_95_high": 104500
+    },
+    {
+      "shop": 1,
+      "policy": "conservative_milp",
+      "mean_cost_delta": -14900,
+      "bootstrap_95_low": -17400,
+      "bootstrap_95_high": -12400
+    },
+    {
+      "shop": 2,
+      "policy": "point_milp",
+      "mean_cost_delta": 51000,
+      "bootstrap_95_low": 9000,
+      "bootstrap_95_high": 83000
+    },
+    {
+      "shop": 2,
+      "policy": "conservative_milp",
+      "mean_cost_delta": -14900,
+      "bootstrap_95_low": -17400,
+      "bootstrap_95_high": -12400
+    }
+  ],
+  "limitations": "Hypothetical costs and capacity, five paired seeds, FD003 simulated trajectories and zero-shot forecasts. Not operational aviation evidence."
+}
