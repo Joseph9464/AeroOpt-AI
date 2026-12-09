@@ -2,6 +2,31 @@
 
 **Data-Driven Robust Optimization for Predictive Aircraft Maintenance**
 
+## Industrial intelligence v2 (development branch)
+
+The revised research pipeline separates model fitting from engine-grouped validation and conformal calibration. It compares a constant model, age-only ridge, sensor ridge, random forest, XGBoost and a causal 20-cycle LSTM. A three-fold development-only rule selects the model; the official FD001 holdout is exploratory because initial outcomes are known. FD003 is an independent zero-shot transfer test with a changed fault mode. Its complete training trajectories are used only for fleet replay, never to train, tune or calibrate the predictor.
+
+The scheduling module uses a rolling binary MILP with explicit multi-day workshop occupancy, hypothetical costs and soft deadline penalties. It compares periodic maintenance, point forecasts and conservative interval lower endpoints, with identical exogenous episode sequences for each seed. Conservative deadlines are a robust surrogate over an interval, not a proof of safety. The simulation assumes one observed operating cycle per day and synthetic repair/replacement rules.
+
+### Reproduce the revised pipeline
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+python -m pip install -r streamlit_demo/requirements.txt scikit-learn==1.6.1 xgboost-cpu==3.0.2 pytest==8.3.5
+python -m pytest -q tests/test_rul_benchmark.py tests/test_rul_v2.py tests/test_maintenance_v2.py
+python scripts/fetch_fd001.py --destination data/nasa
+python -m src.models.rul_v2 --raw data/nasa --output artifacts/v2
+python -m src.optimization.maintenance_v2 --replay artifacts/v2/replay.csv --output artifacts/v2
+mkdir -p demo
+cp artifacts/v2/metrics.json demo/v2_metrics.json
+cp artifacts/v2/simulation_summary.json demo/simulation_summary.json
+streamlit run streamlit_demo/app.py
+```
+
+[Verified initial FD001 results](docs/fd001_initial_results.md) · [Evaluation protocol](docs/evaluation_protocol.md) · [CI workflow](.github/workflows/industrial-evaluation.yml).
+
+The v2 workflow exports measured predictive metrics, per-engine predictions, replay forecasts, per-seed policy metrics, traces, paired cost comparisons and environment/provenance information. The lightweight dashboard can display the verified initial results even without v2 artifacts. It contains an illustrative interactive MILP planner and never fabricates absent experimental results. Its public deployment and revised results must be verified before claiming availability.
+
 ## Problem
 Airline operators face a critical challenge in balancing aircraft availability, maintenance costs, and safety. Unexpected failures lead to severe operational disruptions (AOG - Aircraft on Ground), while overly conservative maintenance schedules waste remaining useful life (RUL) of components.
 
